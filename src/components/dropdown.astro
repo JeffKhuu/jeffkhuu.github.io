@@ -1,0 +1,14 @@
+---
+interface Props {
+    label: String,
+}
+
+const { label } = Astro.props;
+---
+
+<details class="my-4">
+    <summary class="transition-colors duration-300 ease-in-out hover:cursor-pointer hover:text-highlight select-none dark:text-white">{label}</summary>
+    <ul class="">
+        <slot />
+    </ul>
+</details>

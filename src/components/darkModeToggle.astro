@@ -1,0 +1,12 @@
+<button id="mode-switch" type="button" aria-label="Switch theme">
+  <span class="dark:hidden">Dark</span>
+  <span class="hidden dark:inline">Light</span>
+</button>
+
+<script>
+  const btn = document.querySelector('#mode-switch');
+  btn?.addEventListener('click', () => {
+    const nextDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('color-scheme', nextDark ? 'dark' : 'light');
+  });
+</script>

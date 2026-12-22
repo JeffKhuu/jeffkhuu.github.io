@@ -1,16 +1,106 @@
 ---
+import { getCollection } from "astro:content";
+import Card from "../components/blog/card.astro";
+import Container from "../components/container.astro";
+import Dropdown from "../components/dropdown.astro";
+import BaseLayout from "../layouts/BaseLayout.astro"
+
+const posts = (await getCollection("posts")).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<Container>
+		<h1 class="text-highlight">Jeff Khuu</h1>
+		<p>
+			I am a curiosity-driven programmer pursuing a BSc. Double Major in Computing Science and Physics at the <a href="https://www.ualberta.ca/en/folio/2025/09/u-of-a-newest-schulich-leaders-building-the-future.html">University of Alberta</a>.
+			I have deep interests in <strong>software engineering</strong>, <strong>game engines</strong> and <strong>quantum computer research</strong>.
+		</p>
+
+		<Dropdown label="Why Software Engineering?">
+			<p>Computer programming and software engineering are prevalent in everything. To me, writing good software is an act of service to the end user. 
+				I am intrigued both by learning how good software is written, verifying software correctness and how computers work at the lowest level.  </p>
+			<br>
+			<p>I pursue software engineering to satisfy a curiosity in how my devices and the applications I use <em>actually</em> work 
+				 and as an act of service for the people who will use the software I write.  </p>
+		</Dropdown>
+		<Dropdown label="Why Game Engines?">
+			<p>Video games were my introduction to computer programming. Since then, I have explored how engines render graphics to the screen, handle input, and are architected to assist game developers.</p>
+			<br>
+			<p>I hope to continue learning more about networking and multiplayer and to witness how games and masterpieces are supported by their engines.</p>
+		</Dropdown>
+
+		<Dropdown label="Why Quantum Computing?">
+			<p>Quantum computing is the intersection between two of my favorite interests, physics and computing science. In particular, I have a deep interest in quantum information and quantum algorithms.
+				Quantum algorithms exploit the properties of quantum mechanics to gain an advantage over classical computers. For example, in simulating chemical reactions.</p>
+			<br>
+			<p>Currently, there is a quantum advantage for only a handful of problems. If given the opportunity I hope to find even more practical applications for quantum computers using theorem proving languages like Lean.</p>
+
+		</Dropdown>
+
+		<Dropdown label="Why all three?">
+			<p> At their core these fields are related by their principles in architectural design, applied problem solving and computational modeling (and some gnarly mathematics). 
+				Each of these fields performs its own novel act of service for others, by pursuing them, I hope to be able to apply a novel perspective and ultimately leave an impact.  </p>
+		</Dropdown>
+
+	</Container>
+
+	<Container>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-2 px-4">
+			<div>
+				<h3>Languages</h3>
+				<ul>
+					<li>Systems: C++, Rust</li>
+					<li>Scripting: Python</li>
+					<li>Other: Lean</li>
+				</ul>
+				<br>
+				<h3>Other Interests</h3>
+				<ul>
+					<li>Consumer Technology</li>
+					<li>Open Source</li>
+					<li>Linux</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Interests</h3>
+				<ul>
+					<li>Physical Simulation</li>
+					<li>Software Development</li>
+					<li>Quantum Information/Algorithms</li>
+					<li>Formal Verification</li>
+					<li>Game Development</li>
+					<li>Programming Languages</li>
+					<li>Scientific Computing</li>
+					<li>Pedagogy</li>
+				</ul>
+			</div>
+		</div>
+	</Container>
+
+	<Container>
+		<h2 id="posts">Posts</h2>
+		<ul>
+			{posts.map(post => (
+				<Card 
+					id={post.id} 
+					title={post.data.title} 
+					date={post.data.date} 
+					description={post.data.description} 
+				/>
+			))}
+		</ul>
+	</Container>
+
+	<Container>
+		<h2 id="about">About Me</h2>
+		<ul>
+			<li> I am a Canadian Computing Science and Physics undergraduate. </li>
+			<li> I have been programming since the age of ten (my first program was a command-line adventure game in Python) and I have been playing video games before (and long after) that.</li>
+			<li> I am a fortunate recipient of 1 of 100 <a href="https://schulichleaders.com/scholars/jeff-khuu/">Schulich Leader Scholarships</a> in 2025 </li>
+			<li> I have a great interest in learning about learning (and teaching!)</li>
+			<li> I am a proud Neovim and Fedora Linux user! </li>
+		</ul>
+	</Container>
+</BaseLayout>

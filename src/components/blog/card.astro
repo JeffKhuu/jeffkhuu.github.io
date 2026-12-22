@@ -1,0 +1,27 @@
+---
+interface Props {
+    id: string,
+    title: string,
+    date: Date,
+    description: string
+}
+
+const { id, title, date, description } = Astro.props;
+
+---
+
+<a class="border-none" href=`/blog/${id}`>
+    <li class="nice-hover rounded-lg border-2 border-faded h-24 flex justify-start p-2 transition-color duration-300 hover:border-highlight ">
+        <div class="flex flex-col w-full">
+            <span class="flex items-center justify-between">
+            <h3 class="my-0 dark:hover:text-highlight">{title}</h3>
+            <p class="my-0 dark:hover:text-highlight">{date.toLocaleString("en-us", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            })}</p>
+            </span>
+            <p class="line-clamp-2">{description}</p>
+        </div>
+    </li>
+</a>

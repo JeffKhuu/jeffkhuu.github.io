@@ -1,0 +1,44 @@
+---
+interface Word {
+  text: string;
+  value: number;
+  href: string;
+}
+
+interface Props {
+  words: Word[];
+  minSize?: number;
+  maxSize?: number;
+}
+
+const {
+  words,
+  minSize = 14,
+  maxSize = 48
+} = Astro.props;
+
+const maxValue = Math.max(...words.map(w => w.value));
+const minValue = Math.min(...words.map(w => w.value));
+
+const getSize = (value: number) => {
+  if (maxValue === minValue) {
+    return (minSize + maxSize) / 2;
+  }
+
+  return minSize +
+    ((value - minValue) / (maxValue - minValue)) *
+    (maxSize - minSize);
+};
+---
+
+<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 p-6">
+  {words.map((word) => (
+    <a
+      href={word.href}
+      class="nice-hover inline-block cursor-pointer leading-tight focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none motion-reduce:hover:transform-none"
+      style={`font-size: ${getSize(word.value)}px`}
+    >
+      {word.text}
+    </a>
+  ))}
+</div>

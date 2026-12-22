@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/container.astro";
+import Card from "../../components/blog/card.astro";
+// import WordCloud from "../components/wordCloud.astro";
+
+const posts = (await getCollection("posts")).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const counts = new Map<string, number>;
+
+posts.forEach((post) => {
+    post.data.topics.forEach((topic) => {
+        counts.set(topic.toLowerCase(), (counts.get(topic) ?? 0) + 1);
+    })
+})
+
+const topics = counts.entries().map((count) => {
+    return { text: count[0], value: count[1], href: "/blog "}
+}).toArray();
+---
+
+<BaseLayout>
+<!-- <h1>I write about...</h1>
+<WordCloud words={topics} minSize={14} maxSize={48} /> -->
+
+<Container>
+<h2 class="mb-2">Recent Posts</h2>
+<ul>
+    {posts.map(post => (
+        <Card 
+            id={post.id} 
+            title={post.data.title} 
+            date={post.data.date} 
+            description={post.data.description} 
+        />
+    ))}
+</ul>
+</Container>
+</BaseLayout>

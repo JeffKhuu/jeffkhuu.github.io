@@ -1,0 +1,36 @@
+---
+import Font from "astro/components/Font.astro";
+import "../styles/global.css";
+import Header from "../components/header.astro";
+import Footer from "../components/footer.astro";
+const { Title } = Astro.props;
+---
+
+<html lang="en" class="motion-safe:scroll-smooth scroll-p-4">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+
+		<Font cssVariable="--font-firamono"/>
+
+		<script is:inline>
+			const saved = localStorage.getItem('color-scheme');
+			const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+			const useDark = saved ? saved === 'dark' : systemDark;
+			document.documentElement.classList.toggle('dark', useDark);
+		</script>
+
+		<title>{Title}</title>
+	</head>
+	<body class="max-w-2xl mx-auto px-4 h-screen items-center justify-center">
+        <Header />
+        <hr class="mb-2 border-faded">
+        <div class="min-h-screen">
+            <slot />
+        </div>
+        <hr class="mb-2 border-faded">
+        <Footer />
+	</body>
+</html>
